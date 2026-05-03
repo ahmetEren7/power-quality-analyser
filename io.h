@@ -9,9 +9,14 @@
 
 #include "waveform.h"
 
+// Load the CSV file into the data array.
+// Returns the number of samples read, or -1 if the file cannot be opened.
 int loadCSV(const char *filename, WaveformSample *data, int max);
 
+// Write the analysis results to a plain-text file.
+// All metric arrays (RMS, Vpp, dc, clips, comp, phases) are size 3, indexed A=0, B=1, C=2.
+// Returns 0 on success, -1 if the file cannot be opened for writing.
 int writeResults(const char *filename, double *RMS, double *Vpp, double *dc,
-                 int clips, int *comp, char *phases);
+                 int *clips, int *comp, char *phases);
 
 #endif //IO_H

@@ -7,54 +7,64 @@
 #include <math.h>
 #include "waveform.h"
 
-void analyse(double *RMS, double *Vpp, double *dc, int *clips,
+//--------------------------function analyses-------------------------------------
+void analyse(double *RMS, double *Vpp, double *dc, int *clips,   // calculation for RMS, Vpp, dc offset and clipping count
              WaveformSample *data, int n, char phase) {
 
-    double sumSquares = 0;
-    double total = 0;
+    double sumSquares = 0; // for rms calculation
+    double total = 0;      // for dc offset calculation
     double maxVal, minVal;
     double value;
+    int idx;               // 0 = phase A, 1 = phase B, 2 = phase C
 
     if (n <= 0) return;
 
+    // pick the index slot for this phase
+    if (phase == 'A') {
+        idx = 0;
+    } else if (phase == 'B') {
+        idx = 1;
+    } else {
+        idx = 2;
+    }
+
+    // initialise min/max with the first sample of the chosen phase
     if (phase == 'A') {
         value = data[0].voltageAphase;
     } else if (phase == 'B') {
         value = data[0].voltageBphase;
-    } else if (phase == 'C') {
+    } else {
         value = data[0].voltageCphase;
     }
-    if (n == 0) {
-        maxVal = value;
-        minVal = value;
-    }
+    maxVal = value;
+    minVal = value;
 
-    for (int i = 0; i < n; i = i + 1) {
+    for (int i = 0; i < n; i = i + 1) {       // loop through for samples
+
         if (phase == 'A') {
-            value = data[i].voltageAphase;
+            value = data[i].voltageAphase;    // get current sample voltage
         } else if (phase == 'B') {
             value = data[i].voltageBphase;
-        } else if (phase == 'C') {
+        } else {
             value = data[i].voltageCphase;
         }
-        sumSquares += value * value;
-        total += value;
-        if (value > maxVal) maxVal = value;
-        if (value < minVal) minVal = value;
-        if (fabs(value) >= 324.9) (*clips) += 1;
+
+        sumSquares += value * value;          // calculation for rms
+        total += value;                       // for dc offset value
+
+        if (value > maxVal) {                 // for find maximum waveform value
+            maxVal = value;
+        }
+        if (value < minVal) {                 // for find minimum waveform value
+            minVal = value;
+        }
+
+        if (fabs(value) >= 324.9) {           // check for clipping (sensor hard limit per brief)
+            clips[idx] += 1;
+        }
     }
 
-    if (phase == 'A') {
-        RMS[0] = sqrt(sumSquares / n);
-        Vpp[0] = maxVal - minVal;
-        dc[0]  = total / n;
-    } else if (phase == 'B') {
-        RMS[1] = sqrt(sumSquares / n);
-        Vpp[1] = maxVal - minVal;
-        dc[1]  = total / n;
-    } else if (phase == 'C') {
-        RMS[2] = sqrt(sumSquares / n);
-        Vpp[2] = maxVal - minVal;
-        dc[2]  = total / n;
-    }
+    RMS[idx] = sqrt(sumSquares / n);          // root mean square voltage
+    Vpp[idx] = maxVal - minVal;               // peak to peak voltage
+    dc[idx]  = total / n;                     // dc offset
 }

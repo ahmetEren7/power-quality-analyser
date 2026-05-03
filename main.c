@@ -2,7 +2,7 @@
 // student name : Eren SIK
 // student id : 25026724
 // Project name : power_quality_analyser
-// File : main.c - entry point
+// File : main.c - entry point only (CLI args + orchestration)
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -28,8 +28,28 @@ int main(int argc, char *argv[]) {
         return 1;
     }
 
+    double RMS[3] = {0}, Vpp[3] = {0}, dc[3] = {0};
+    int clips = 0, comp[3];
+    char phases[3] = {'A', 'B', 'C'};
+
+    for (int i = 0; i < 3; i++) {
+        analyse(RMS, Vpp, dc, &clips, data, n, phases[i]);
+        comp[i] = (RMS[i] >= 207 && RMS[i] <= 253);
+    }
+
     printf("power_quality_analyser\n");
-    printf("Loaded %d samples from %s\n", n, inputFile);
+    for (int i = 0; i < 3; i++) {
+        printf("\nphase %c\n", phases[i]);
+        printf("RMS = %.2f V\n", RMS[i]);
+        printf("Vpp = %.2f V\n", Vpp[i]);
+        printf("dc = %.2f V\n",  dc[i]);
+        printf("clip = %d\n",   clips);
+        if (comp[i]) {
+            printf("status = OK\n");
+        } else {
+            printf("status = NOT OK\n");
+        }
+    }
 
     free(data);
     return 0;

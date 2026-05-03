@@ -13,7 +13,8 @@
 
 int main(int argc, char *argv[]) {
 
-    const char *inputFile = (argc > 1) ? argv[1] : "power_quality_log.csv";
+    const char *inputFile  = (argc > 1) ? argv[1] : "power_quality_log.csv";
+    const char *outputFile = "results.txt";
 
     WaveformSample *data = malloc(MAX_SAMPLES * sizeof(WaveformSample));
     if (!data) {
@@ -49,6 +50,12 @@ int main(int argc, char *argv[]) {
         } else {
             printf("status = NOT OK\n");
         }
+    }
+
+    if (writeResults(outputFile, RMS, Vpp, dc, clips, comp, phases) != 0) {
+        printf("error writing file\n");
+        free(data);
+        return 1;
     }
 
     free(data);

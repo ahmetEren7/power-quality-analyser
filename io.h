@@ -9,8 +9,9 @@
 
 #include "waveform.h"
 
-// Load the CSV file into the data array.
-// Returns the number of samples read, or -1 if the file cannot be opened.
 int loadCSV(const char *filename, WaveformSample *data, int max);
+
+int writeResults(const char *filename, double *RMS, double *Vpp, double *dc,
+                 int clips, int *comp, char *phases);
 
 #endif //IO_H

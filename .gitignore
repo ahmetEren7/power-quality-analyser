@@ -1,0 +1,24 @@
+# CLion / CMake build artefacts
+cmake-build-*/
+.idea/
+build/
+
+# Compiled outputs
+*.o
+*.obj
+*.exe
+*.out
+*.app
+
+# Program output
+results.txt
+outputs.txt
+
+# Course materials (provided by lecturer)
+PFE_Coursework_Brief.docx
+PFE_AC_Waveforms_Reference*.pdf
+Development Log Book for Software Design example template.docx
+
+# Setup script and backup
+setup_git_history.sh
+.pqa_backup/

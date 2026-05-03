@@ -5,6 +5,8 @@ set(CMAKE_C_STANDARD 99)
 
 add_executable(P4E_submission
         main.c
+        waveform.c
+        waveform.h
         io.c
         io.h
 )

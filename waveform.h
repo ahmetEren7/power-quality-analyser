@@ -2,21 +2,26 @@
 // student name : Eren SIK
 // student id : 25026724
 // Project name : power_quality_analyser
-// File : waveform.h - struct definition
+// File : waveform.h - struct definition and analysis function declarations
 
 #ifndef WAVEFORM_H
 #define WAVEFORM_H
 
 //--------------------------------structure---------------------------------------
 typedef struct {
-    double timestamp;     // for each samples time, starting at 0.0 to 0.0002s
-    double voltageAphase; // phase A voltage (nominally 230V RMS - peak 325.27V)
-    double voltageBphase; // Phase B voltage, shifted 120 deg behind Phase A
-    double voltageCphase; // Phase C voltage, shifted 240 deg behind Phase A
-    double linecurrent;   // Line current magnitude, typically around 3.5 A
-    double frequency;     // Instantaneous frequency estimate, nominally 50.0 Hz
-    double powerfactor;   // Ratio of real to apparent power; nominally 0.95
-    double thdpercent;    // Total Harmonic Distortion in percent
+    double timestamp;
+    double voltageAphase;
+    double voltageBphase;
+    double voltageCphase;
+    double linecurrent;
+    double frequency;
+    double powerfactor;
+    double thdpercent;
 } WaveformSample;
+
+//--------------------------function declarations--------------------------------
+// Compute RMS, Vpp, dc offset and clipping count for the given phase.
+void analyse(double *RMS, double *Vpp, double *dc, int *clips,
+             WaveformSample *data, int n, char phase);
 
 #endif //WAVEFORM_H

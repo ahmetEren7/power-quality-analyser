@@ -59,4 +59,4 @@ The program prints results to the terminal and writes a report to
 ## GitHub repository
 
 <!-- TODO: paste your GitHub repository URL here -->
-`https://github.com/<your-username>/<your-repo>`
+`https://github.com/ahmetEren7/power-quality-analyser`
